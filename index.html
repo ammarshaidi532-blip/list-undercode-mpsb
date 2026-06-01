@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>UNDERCODE MPSB</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* UPPERCASE SEMUA TEKS UTAMA */
+        body, button, input, textarea, .hero h1, .tagline, .owner-badge, .section-title span, .store-name, 
+        .wa-btn, .status-aktif, .nav-item span, .menu-item, .modal-card h3, .modal-card p, .modal-card label,
+        .warning-text, .feedback-footer, .btn-primary, .delete-btn, .admin-item span, .close-modal,
+        .add-midman-form input, .add-midman-form button, #ownerAuthArea input, #ownerAuthArea button,
+        .owner-panel strong, .midman-list-admin, .card-info div, .verified-badge, .intro-title, .intro-desc,
+        .bottom-nav .nav-item i + span, .scammer-wa-button, .info-note strong, .daftar-link,
+        .undercode-id {
+            text-transform: uppercase !important;
+        }
+
+        input::placeholder, textarea::placeholder {
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
+            color: #b8860b;
+            opacity: 0.8;
+        }
+
+        body {
+            background: #0a0507;
+            color: #e5d9b5;
+            overflow-x: hidden;
+        }
+
+        /* INTRO BLACK GOLD */
+        .intro-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 20%, #1f1a0c, #020000);
+            z-index: 2100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+        .intro-overlay.hide {
+            opacity: 0;
+            visibility: hidden;
+        }
+        .intro-container {
+            text-align: center;
+            padding: 24px;
+            max-width: 500px;
+            width: 90%;
+        }
+        .intro-step {
+            display: none;
+            animation: goldGlow 0.5s ease forwards;
+        }
+        .intro-step.active {
+            display: block;
+        }
+        @keyframes goldGlow {
+            0% { opacity: 0; transform: scale(0.92); filter: blur(3px);}
+            100% { opacity: 1; transform: scale(1); filter: blur(0);}
+        }
+        .intro-icon {
+            font-size: 5rem;
+            color: #ffd966;
+            margin-bottom: 18px;
+            text-shadow: 0 0 18px #ffb347;
+        }
+        .intro-title {
+            font-size: 2.1rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #f3c26b, #d4af37);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+        .intro-desc {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #e6c87b;
+        }
+        .step-dots {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 28px;
+        }
+        .dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #3e2a1a;
+            transition: 0.25s;
+        }
+        .dot.active {
+            background: #f5b81b;
+            width: 30px;
+            border-radius: 20px;
+            box-shadow: 0 0 6px gold;
+        }
+
+        /* MAIN HITAM EMAS */
+        .main-content {
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            padding: 20px 18px 100px;
+        }
+        .main-content.show {
+            opacity: 1;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .hero {
+            background: linear-gradient(115deg, #0e070c 0%, #1f140e 100%);
+            border-radius: 42px;
+            padding: 34px 22px;
+            margin-bottom: 28px;
+            border: 1px solid #f7b32b;
+            box-shadow: 0 20px 30px -10px rgba(0,0,0,0.8), inset 0 0 15px rgba(255,215,0,0.1);
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            background: linear-gradient(120deg, #f7d875, #e4a815);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+        .hero h1 i {
+            color: #f5bc3c;
+            text-shadow: 0 0 5px #ffcc44;
+            margin-right: 10px;
+        }
+        .tagline {
+            background: #1f150eb3;
+            display: inline-block;
+            padding: 7px 24px;
+            border-radius: 60px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-top: 14px;
+            border: 1px solid #e6b422;
+            color: #fada7a;
+        }
+        .owner-badge {
+            margin-top: 18px;
+            background: #d4af37;
+            color: #1a0b03;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 26px;
+            border-radius: 60px;
+            font-weight: 900;
+            font-size: 0.8rem;
+            box-shadow: 0 0 10px rgba(212,175,55,0.6);
+        }
+        .verified-section {
+            background: #0c060be6;
+            border-radius: 38px;
+            padding: 28px 22px;
+            backdrop-filter: blur(2px);
+            border: 1px solid #f3ba2c;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.6), inset 0 0 4px rgba(255,200,50,0.3);
+            margin-bottom: 28px;
+        }
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 1.45rem;
+            font-weight: 800;
+            margin-bottom: 28px;
+            border-left: 6px solid #f5bc3c;
+            padding-left: 18px;
+            color: #f7d46c;
+        }
+        .section-title i {
+            color: #e6b422;
+            font-size: 1.7rem;
+        }
+        .midman-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 26px;
+        }
+        .midman-card {
+            background: #110b0f;
+            border-radius: 36px;
+            overflow: hidden;
+            transition: all 0.25s ease;
+            border: 1px solid #e1b13b;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.6);
+        }
+        .midman-card:hover {
+            transform: translateY(-6px);
+            border-color: #ffcd6b;
+            box-shadow: 0 25px 32px -12px black, 0 0 0 2px rgba(255, 200, 80, 0.3);
+        }
+        .card-img {
+            height: 170px;
+            background-size: cover;
+            background-position: center;
+            background-color: #1c1014;
+            display: flex;
+            align-items: flex-end;
+            padding: 14px;
+        }
+        .verified-badge {
+            background: #daa520;
+            color: #0d0600;
+            font-weight: 900;
+            font-size: 0.7rem;
+            padding: 6px 16px;
+            border-radius: 60px;
+            gap: 8px;
+            display: inline-flex;
+            letter-spacing: 0.5px;
+            box-shadow: 0 0 6px goldenrod;
+        }
+        .card-info {
+            padding: 20px 18px 24px;
+        }
+        .store-name {
+            font-size: 1.45rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+            background: linear-gradient(135deg, #f7e2a4, #eec45a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.2px;
+        }
+        .undercode-id {
+            font-size: 0.7rem;
+            font-weight: 800;
+            background: #2a1b0f;
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 60px;
+            margin: 6px 0 10px 0;
+            letter-spacing: 0.5px;
+            color: #f5cf86;
+            border: 1px solid #f5bc3c;
+        }
+        .wa-btn {
+            background: #e6b422;
+            color: #0d0500;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 26px;
+            border-radius: 60px;
+            font-weight: 900;
+            text-decoration: none;
+            margin-top: 20px;
+            transition: 0.2s;
+            font-size: 0.85rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+        }
+        .wa-btn:hover {
+            background: #ffcd4a;
+            transform: scale(0.97);
+            color: #1f1400;
+            box-shadow: 0 0 12px gold;
+        }
+        .status-aktif {
+            background: #2a1d12;
+            color: #ecc55a;
+            border-radius: 50px;
+            padding: 4px 14px;
+            font-size: 0.65rem;
+            font-weight: 800;
+            border: 1px solid #daa520;
+        }
+
+        /* FAB EMAS */
+        .settings-fab {
+            position: fixed;
+            bottom: 90px;
+            right: 22px;
+            z-index: 1050;
+        }
+        .settings-circle {
+            width: 60px;
+            height: 60px;
+            background: #1e130c;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 6px 18px black;
+            border: 2px solid #f3bc3c;
+            font-size: 28px;
+            color: #ffd966;
+            transition: 0.2s;
+        }
+        .settings-circle:hover {
+            transform: rotate(15deg);
+            border-color: #ffdd88;
+            color: #ffea9e;
+        }
+        .settings-menu {
+            position: absolute;
+            bottom: 75px;
+            right: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            align-items: flex-end;
+            visibility: hidden;
+            opacity: 0;
+            transform: translateY(12px);
+            transition: 0.2s;
+            pointer-events: none;
+        }
+        .settings-menu.show {
+            visibility: visible;
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: all;
+        }
+        .menu-item {
+            background: #1d130f;
+            border-radius: 60px;
+            padding: 12px 28px;
+            font-weight: 800;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            box-shadow: 0 10px 20px black;
+            cursor: pointer;
+            border: 1px solid #e7b42c;
+            color: #ffeaac;
+            white-space: nowrap;
+        }
+        .menu-item i {
+            font-size: 1.2rem;
+            width: 28px;
+            color: #f7bc35;
+        }
+        .menu-item:hover {
+            background: #eeb42a;
+            color: #0c0502;
+            transform: translateX(-4px);
+        }
+        .menu-item:hover i {
+            color: #1e1209;
+        }
+
+        /* BOTTOM NAV EMAS */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #0a0508f2;
+            backdrop-filter: blur(18px);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 16px 14px;
+            border-top: 1px solid #f3bc3c;
+            z-index: 1000;
+        }
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: none;
+            border: none;
+            font-weight: 700;
+            font-size: 0.7rem;
+            color: #d8b566;
+            gap: 5px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .nav-item i {
+            font-size: 1.5rem;
+        }
+        .nav-item:active, .nav-item.active {
+            color: #ffcf6e;
+            text-shadow: 0 0 4px gold;
+        }
+
+        /* MODAL BLACK GOLD */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.94);
+            backdrop-filter: blur(10px);
+            align-items: center;
+            justify-content: center;
+            z-index: 1400;
+        }
+        .modal-card {
+            background: #130c10;
+            width: 92%;
+            max-width: 540px;
+            border-radius: 48px;
+            padding: 34px 28px;
+            border: 1px solid #efb83b;
+            box-shadow: 0 30px 40px rgba(0,0,0,0.8), 0 0 0 2px rgba(218,165,32,0.3);
+            animation: modalRise 0.2s ease;
+        }
+        @keyframes modalRise {
+            from { opacity: 0; transform: scale(0.95) translateY(15px);}
+            to { opacity: 1; transform: scale(1) translateY(0);}
+        }
+        .modal-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+            color: #f7cf70;
+        }
+        .modal-card input, .modal-card textarea {
+            width: 100%;
+            padding: 14px 18px;
+            margin: 12px 0;
+            border: 1px solid #c99f2e;
+            border-radius: 60px;
+            background: #1e1419;
+            color: #f3e6c9;
+            font-weight: 600;
+        }
+        .btn-primary {
+            background: #d6a12e;
+            border: none;
+            padding: 14px;
+            border-radius: 60px;
+            font-weight: 900;
+            width: 100%;
+            margin-top: 14px;
+            transition: 0.2s;
+            color: #0f0700;
+            box-shadow: 0 2px 8px black;
+        }
+        .btn-primary:hover {
+            background: #f5bc3c;
+            color: #000000;
+            transform: scale(0.98);
+            box-shadow: 0 0 12px #f0b323;
+        }
+        .close-modal {
+            background: #38271c;
+            color: #efcf8b;
+        }
+        .owner-panel {
+            background: #110b0e;
+            border-radius: 36px;
+            padding: 20px;
+            margin-top: 16px;
+            border: 1px solid #e6b422;
+        }
+        .admin-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e4a41c;
+            padding: 14px 0;
+        }
+        .delete-btn {
+            background: #a5671a;
+            border: none;
+            padding: 5px 18px;
+            border-radius: 40px;
+            font-weight: 800;
+            color: #fff0cf;
+        }
+        .scammer-wa-button {
+            background: #d4a126;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 14px;
+            border-radius: 60px;
+            font-weight: 900;
+            text-decoration: none;
+            margin-top: 24px;
+            color: #100600;
+        }
+        .info-note {
+            background: #120b0f;
+            border-radius: 32px;
+            padding: 18px 20px;
+            border-left: 8px solid #f5bc35;
+            margin: 18px 0 8px;
+            text-align: center;
+            color: #f5dc9a;
+        }
+        .warning-text {
+            font-size: 0.7rem;
+            margin-top: 14px;
+            text-align: center;
+            color: #eabb5a;
+        }
+        .daftar-link {
+            background: #e6b42233;
+            border-radius: 60px;
+            padding: 10px 24px;
+            text-align: center;
+            display: inline-block;
+            margin-top: 8px;
+            font-weight: 800;
+            font-size: 0.8rem;
+            border: 1px solid #dbb42c;
+        }
+        @media (max-width: 540px) {
+            .hero h1 { font-size: 1.65rem; }
+            .midman-grid { gap: 20px; }
+            .menu-item { padding: 10px 20px; font-size: 0.7rem;}
+        }
+    </style>
+</head>
+<body>
+
+<div class="intro-overlay" id="introOverlay">
+    <div class="intro-container">
+        <div class="intro-step active" data-step="0">
+            <div class="intro-icon"><i class="fas fa-crown"></i></div>
+            <div class="intro-title">UNDERCODE MPSB</div>
+        </div>
+        <div class="intro-step" data-step="1">
+            <div class="intro-icon"><i class="fas fa-list-ul"></i></div>
+            <div class="intro-title">SENARAI UNDERCODE</div>
+        </div>
+        <div class="intro-step" data-step="2">
+            <div class="intro-icon"><i class="fas fa-check-double"></i></div>
+            <div class="intro-title">JOM KITA LIHAT</div>
+        </div>
+        <div class="step-dots">
+            <div class="dot active"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+        </div>
+    </div>
+</div>
+
+<div class="main-content" id="mainContent">
+    <div class="container">
+        <div class="hero">
+            <h1><i class="fas fa-fire"></i> UNDERCODE MPSB</h1>
+            <div class="owner-badge"><i class="fas fa-crown"></i> MID PUT OFFICIAL</div>
+        </div>
+
+        <div class="verified-section">
+            <div class="section-title">
+                <i class="fas fa-shield-alt"></i>
+                <span>SENARAI UNDERCODE MPSB</span>
+            </div>
+            <div id="midmanListContainer" class="midman-grid"></div>
+            <div class="feedback-footer" style="margin-top: 30px; font-size:0.7rem; text-align:center; color:#f2cd7a;">
+                <i class="fab fa-whatsapp"></i> HUBUNGI UNDERCODE MELALUI WHATSAPP RASMI | SCAMMER LAPOR KE OWNER
+            </div>
+        </div>
+        
+        <div class="info-note">
+            <i class="fas fa-dragon"></i> <strong>MID PUT OFFICIAL - PENGASAS MPSB</strong> <br>
+            📢 HANYA BERURUSAN DENGAN UNDERCODE YANG TERSENARAI. TEKAN BUTTON "DAFTAR UNDERCODE" UNTUK MENJADI SEBAHAGIAN DARI KAMI.
+        </div>
+    </div>
+
+    <div class="settings-fab">
+        <div class="settings-circle" id="settingsToggleBtn">
+            <i class="fas fa-cog"></i>
+        </div>
+        <div class="settings-menu" id="settingsMenu">
+            <div class="menu-item" data-action="daftarMidman">
+                <i class="fas fa-user-plus"></i> DAFTAR UNDERCODE
+            </div>
+            <div class="menu-item" data-action="dashboardOwner">
+                <i class="fas fa-tachometer-alt"></i> DASHBOARD OWNER
+            </div>
+        </div>
+    </div>
+
+    <div class="bottom-nav">
+        <button class="nav-item" data-nav="home"><i class="fas fa-home"></i><span>HOME</span></button>
+        <button class="nav-item" data-nav="scammer"><i class="fas fa-exclamation-triangle"></i><span>SCAMMER</span></button>
+        <button class="nav-item" data-nav="stats"><i class="fas fa-chart-line"></i><span>STATS & POLISI</span></button>
+    </div>
+</div>
+
+<!-- MODAL DAFTAR UNDERCODE (WA OWNER) -->
+<div id="registerModal" class="modal">
+    <div class="modal-card">
+        <h3><i class="fas fa-pen-fancy"></i> DAFTAR UNDERCODE</h3>
+        <p>ISI BORANG UNTUK JADI UNDERCODE MPSB</p>
+        <input type="text" id="regName" placeholder="NAMA STORE (CONTOH: SANGE)">
+        <input type="text" id="regWhatsapp" placeholder="NO. WHATSAPP (60123456789)">
+        <input type="text" id="regTelegram" placeholder="LINK TELEGRAM (OPTIONAL)">
+        <textarea id="regReason" rows="2" placeholder="KENAPA NAK JADI SEBAHAGIAN UNDERCODE KAMI?"></textarea>
+        <button id="submitRegistration" class="btn-primary">HANTAR PERMOHONAN KE WHATSAPP OWNER</button>
+        <button class="btn-primary close-modal" style="background:#2b1f14;">TUTUP</button>
+    </div>
+</div>
+
+<!-- OWNER DASHBOARD MODAL -->
+<div id="ownerDashboardModal" class="modal">
+    <div class="modal-card" style="max-width: 720px;">
+        <h3><i class="fas fa-lock"></i> DASHBOARD</h3>
+        <div id="ownerAuthArea">
+            <input type="password" id="ownerPassword" placeholder="PASSWORD KHAS OWNER">
+            <button id="loginOwnerBtn" class="btn-primary">LOGIN SEKARANG</button>
+            <p style="font-size: 11px; margin-top: 12px; color:#f3cd86;">🔐 AKSES KHAS MID PUT OFFICIAL</p>
+        </div>
+        <div id="ownerContentArea" style="display:none;">
+            <div class="owner-panel">
+                <strong><i class="fas fa-list"></i> SENARAI UNDERCODE (KELOLA)</strong>
+                <div id="adminMidmanList" class="midman-list-admin"></div>
+                <hr style="margin: 22px 0; border-color:#d9a52e;">
+                <strong>TAMBAH UNDERCODE BARU</strong>
+                <div class="add-midman-form">
+                    <input type="text" id="newStoreName" placeholder="NAMA STORE">
+                    <input type="text" id="newWhatsappLink" placeholder="PAUTAN WHATSAPP (wa.me/601xxxx)">
+                    <input type="text" id="newImageUrl" placeholder="URL GAMBAR (PAUTAN GAMBAR)">
+                    <button id="addMidmanBtn" class="btn-primary">+ TAMBAH UNDERCODE (AUTO #MPSB_XX)</button>
+                </div>
+                <div class="warning-text"><i class="fas fa-database"></i> SIMPANAN AUTOMATIK</div>
+            </div>
+            <button class="btn-primary close-modal" style="background:#2f221a; margin-top:22px;">KELUAR DASHBOARD</button>
+        </div>
+    </div>
+</div>
+
+<!-- SCAMMER MODAL -->
+<div id="scammerModal" class="modal">
+    <div class="modal-card">
+        <h3><i class="fas fa-skull"></i> LAPOR SCAMMER / AMARAN</h3>
+        <p style="margin: 12px 0;">⚠️ JIKA ADA PIHAK MENGGUNAKAN NAMA UNDERCODE MPSB SECARA PALSU, LAPOR SEGERA.</p>
+        <div style="background:#1f1317; border-radius: 24px; padding: 14px; border-left: 4px solid #f3bc3c;">
+            <i class="fas fa-ban"></i> BERURUSAN DENGAN UNDERCODE TERSENARAI SAHAJA.
+        </div>
+        <a href="https://wa.me/601169706654?text=SALAM%20MID%20PUT%20OFFICIAL%2C%20SAYA%20MAHU%20LAPORKAN%20SCAMMER%2FISSUE%3A" target="_blank" class="scammer-wa-button">
+            <i class="fab fa-whatsapp"></i> LAPOR SCAMMER KE OWNER
+        </a>
+        <button class="btn-primary close-modal" style="margin-top: 20px;">TUTUP</button>
+    </div>
+</div>
+
+<!-- STATS MODAL -->
+<div id="statsModal" class="modal">
+    <div class="modal-card">
+        <h3><i class="fas fa-chart-line"></i> STATISTIK & POLISI</h3>
+        <p>📊 JUMLAH UNDERCODE MPSB: <strong id="totalMidmanCount" style="color:#f7bf3e;">0</strong></p>
+        <p>⚡ POLISI MPSB: HANYA BERURUSAN DENGAN UNDERCODE TERSENARAI. OWNER TIDAK BERTANGGUNGJAWAB ATAS URUSAN LUAR.</p>
+        <p>✅ SEMUA UNDERCODE TELAH DIVERIFIKASI OLEH MID PUT OFFICIAL</p>
+        <button class="btn-primary close-modal">TUTUP</button>
+    </div>
+</div>
+
+<script>
+    // DATA ASAS (MID PUT #MPSB_00 & MIRULZTYZZ #MPSB_01)
+    const defaultMidmans = [
+        { name: "MID PUT OFFICIAL", waLink: "https://wa.me/601169706654", image: "https://files.catbox.moe/9mipf3.jpg", isOwner: true, undercodeId: "#MPSB_00" },
+        { name: "MIRULZTYZZ", waLink: "https://wa.me/601163800262", image: "https://files.catbox.moe/n1djfy.jpg", isOwner: false, undercodeId: "#MPSB_01" }
+    ];
+
+    let midmansData = [];
+    const OWNER_WA_NUMBER = "601169706654"; // Nombor WhatsApp Owner
+
+    // Fungsi generate ID baru berdasarkan nombor terbesar sedia ada
+    function generateNewUndercodeId() {
+        let maxNum = 1;
+        const regex = /#MPSB_(\d+)/i;
+        for (let mid of midmansData) {
+            if (mid.undercodeId) {
+                const match = mid.undercodeId.match(regex);
+                if (match) {
+                    const num = parseInt(match[1], 10);
+                    if (!isNaN(num) && num > maxNum) maxNum = num;
+                }
+            }
+        }
+        const nextNum = maxNum + 1;
+        const padded = nextNum.toString().padStart(2, '0');
+        return `#MPSB_${padded}`;
+    }
+
+    function normalizeWa(link) {
+        let raw = link.trim();
+        if (!raw) return "https://wa.me/60123456789";
+        if (raw.includes("wa.me")) {
+            if (!raw.startsWith("https")) raw = "https://" + raw;
+            return raw;
+        }
+        let numbers = raw.replace(/\D/g, '');
+        if (numbers.startsWith("60")) return `https://wa.me/${numbers}`;
+        if (numbers.startsWith("0")) numbers = "60" + numbers.substring(1);
+        return `https://wa.me/${numbers}`;
+    }
+
+    // Fungsi hantar permohonan ke WhatsApp Owner
+    function sendToOwnerWA(storeName, whatsappNum, telegramLink, reason) {
+        const ownerUrl = `https://wa.me/${OWNER_WA_NUMBER}`;
+        let message = `🔱 *PERMOHONAN UNDERCODE BARU - MPSB* 🔱%0A%0A`;
+        message += `📛 *NAMA STORE:* ${storeName.toUpperCase()}%0A`;
+        message += `📱 *NOMBOR WHATSAPP:* ${whatsappNum}%0A`;
+        if (telegramLink && telegramLink.trim() !== "") {
+            message += `💬 *TELEGRAM:* ${telegramLink}%0A`;
+        }
+        if (reason && reason.trim() !== "") {
+            message += `📝 *SEBAB/ALASAN:* ${reason}%0A`;
+        }
+        message += `%0A🕒 *MASA PERMOHONAN:* ${new Date().toLocaleString()}%0A`;
+        message += `%0A✅ SILA PROSES PERMOHONAN INI.`;
+        
+        const waLink = `${ownerUrl}?text=${message}`;
+        window.open(waLink, '_blank');
+    }
+
+    function loadData() {
+        const stored = localStorage.getItem("mpsb_gold_undercode");
+        if(stored) {
+            midmansData = JSON.parse(stored);
+            midmansData.forEach((m, idx) => {
+                m.name = (m.name || "").toUpperCase();
+                if(m.waLink) m.waLink = normalizeWa(m.waLink);
+                if(!m.undercodeId) {
+                    if(idx === 0 && m.name === "MID PUT OFFICIAL") m.undercodeId = "#MPSB_00";
+                    else if(idx === 1 && m.name === "MIRULZTYZZ") m.undercodeId = "#MPSB_01";
+                    else {
+                        m.undercodeId = generateNewUndercodeId();
+                    }
+                }
+            });
+        } else {
+            midmansData = JSON.parse(JSON.stringify(defaultMidmans));
+            midmansData.forEach(m => { m.name = m.name.toUpperCase(); m.waLink = normalizeWa(m.waLink); });
+        }
+        saveData();
+        renderCards();
+        updateCount();
+    }
+    
+    function saveData() { localStorage.setItem("mpsb_gold_undercode", JSON.stringify(midmansData)); updateCount(); }
+    function updateCount() { const span = document.getElementById("totalMidmanCount"); if(span) span.innerText = midmansData.length; }
+    function escapeHtml(str) { if(!str) return ''; return str.replace(/[&<>]/g, m => m === '&' ? '&amp;' : m === '<' ? '&lt;' : '&gt;'); }
+
+    function renderCards() {
+        const container = document.getElementById("midmanListContainer");
+        if(!container) return;
+        container.innerHTML = "";
+        midmansData.forEach(mid => {
+            const displayName = (mid.name || "UNDERCODE").toUpperCase();
+            const imgUrl = mid.image && mid.image.trim() !== "" ? mid.image : "https://placehold.co/400x200?text=UNDERCODE+MPSB";
+            const card = document.createElement("div"); card.className = "midman-card";
+            const undercodeIdDisplay = mid.undercodeId ? mid.undercodeId : "#MPSB_??";
+            card.innerHTML = `
+                <div class="card-img" style="background-image: url('${imgUrl}'); background-size: cover;">
+                    <div class="verified-badge"><i class="fas fa-crown"></i> VERIFIED</div>
+                </div>
+                <div class="card-info">
+                    <div class="store-name">${escapeHtml(displayName)}</div>
+                    <div class="undercode-id"><i class="fas fa-tag"></i> ${escapeHtml(undercodeIdDisplay)}</div>
+                    <div><span class="status-aktif"><i class="fas fa-gem" style="font-size: 8px;"></i> AKTIF</span></div>
+                    <a href="${mid.waLink}" target="_blank" class="wa-btn"><i class="fab fa-whatsapp"></i> WHATSAPP</a>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    function renderAdminList() {
+        const adminContainer = document.getElementById("adminMidmanList");
+        if(!adminContainer) return;
+        adminContainer.innerHTML = "";
+        midmansData.forEach((mid, idx) => {
+            const div = document.createElement("div"); div.className = "admin-item";
+            const idLabel = mid.undercodeId ? mid.undercodeId : "TIADA ID";
+            div.innerHTML = `<span><strong>${escapeHtml(mid.name)}</strong><br><small>${idLabel} | ${mid.waLink.substring(0,35)}</small></span><button class="delete-btn" data-index="${idx}">HAPUS</button>`;
+            adminContainer.appendChild(div);
+        });
+        document.querySelectorAll(".delete-btn").forEach(btn => btn.addEventListener("click", (e) => {
+            const idx = parseInt(btn.getAttribute("data-index"));
+            if(!isNaN(idx) && confirm("PADAM UNDERCODE INI? TINDAKAN KEKAL")) { midmansData.splice(idx,1); saveData(); renderCards(); if(document.getElementById("ownerContentArea").style.display === "block") renderAdminList(); }
+        }));
+    }
+
+    // MODAL + NAVIGATION
+    const modals = { register: document.getElementById("registerModal"), owner: document.getElementById("ownerDashboardModal"), scammer: document.getElementById("scammerModal"), stats: document.getElementById("statsModal") };
+    function closeAllModals() { Object.values(modals).forEach(m => { if(m) m.style.display = "none"; }); }
+    document.querySelectorAll(".close-modal").forEach(btn => btn.addEventListener("click", closeAllModals));
+    const settingsBtn = document.getElementById("settingsToggleBtn"), settingsMenu = document.getElementById("settingsMenu");
+    if(settingsBtn) { settingsBtn.addEventListener("click", (e) => { e.stopPropagation(); settingsMenu.classList.toggle("show"); }); document.addEventListener("click", (e) => { if(settingsBtn && !settingsBtn.contains(e.target) && settingsMenu && !settingsMenu.contains(e.target)) settingsMenu.classList.remove("show"); }); }
+    document.querySelectorAll(".menu-item").forEach(item => { item.addEventListener("click", (e) => { const action = item.getAttribute("data-action"); settingsMenu.classList.remove("show"); if(action === "daftarMidman") modals.register.style.display = "flex"; else if(action === "dashboardOwner") { modals.owner.style.display = "flex"; document.getElementById("ownerContentArea").style.display = "none"; document.getElementById("ownerAuthArea").style.display = "block"; document.getElementById("ownerPassword").value = ""; } }); });
+    document.querySelectorAll(".nav-item").forEach(nav => { nav.addEventListener("click", () => { const navAction = nav.getAttribute("data-nav"); closeAllModals(); if(navAction === "home") window.scrollTo({ top: 0, behavior: "smooth" }); else if(navAction === "scammer") modals.scammer.style.display = "flex"; else if(navAction === "stats") { updateCount(); modals.stats.style.display = "flex"; } }); });
+    
+    // HANTAR PERMOHONAN KE WHATSAPP OWNER
+    document.getElementById("submitRegistration")?.addEventListener("click", () => { 
+        let name = document.getElementById("regName").value.trim(); 
+        let wa = document.getElementById("regWhatsapp").value.trim(); 
+        let telegram = document.getElementById("regTelegram").value.trim();
+        let reason = document.getElementById("regReason").value.trim();
+        
+        if(!name || !wa) { 
+            alert("SILA ISI NAMA STORE DAN NO WHATSAPP"); 
+            return; 
+        }
+        
+        // Validate WhatsApp number format
+        let cleanWa = wa.replace(/\D/g, '');
+        if(!cleanWa.startsWith('60') && !cleanWa.startsWith('0')) {
+            alert("SILA MASUKKAN NOMBOR WHATSAPP YANG SAH (CONTOH: 60123456789)");
+            return;
+        }
+        
+        // Send to Owner WhatsApp
+        sendToOwnerWA(name, wa, telegram, reason);
+        
+        // Reset form
+        document.getElementById("regName").value = ""; 
+        document.getElementById("regWhatsapp").value = ""; 
+        document.getElementById("regTelegram").value = ""; 
+        document.getElementById("regReason").value = ""; 
+        
+        // Close modal after short delay
+        setTimeout(() => {
+            closeAllModals();
+        }, 1000);
+    });
+    
+    document.getElementById("loginOwnerBtn")?.addEventListener("click", () => { const pwd = document.getElementById("ownerPassword").value; if(pwd === "MPSB2025") { document.getElementById("ownerAuthArea").style.display = "none"; document.getElementById("ownerContentArea").style.display = "block"; renderAdminList(); } else alert("PASSWORD SALAH! AKSES KHAS OWNER."); });
+    
+    // TAMBAH UNDERCODE BARU DENGAN AUTO GENERATE ID #MPSB_XX
+    document.getElementById("addMidmanBtn")?.addEventListener("click", () => { 
+        let newName = document.getElementById("newStoreName").value.trim(); 
+        let newWa = document.getElementById("newWhatsappLink").value.trim(); 
+        let newImg = document.getElementById("newImageUrl").value.trim(); 
+        if(!newName || !newWa) { alert("NAMA DAN WHATSAPP WAJIB DIISI"); return; }
+        const newId = generateNewUndercodeId();
+        midmansData.push({ 
+            name: newName.toUpperCase(), 
+            waLink: normalizeWa(newWa), 
+            image: newImg || "https://placehold.co/400x200?text=", 
+            isOwner: false,
+            undercodeId: newId
+        }); 
+        saveData(); 
+        renderCards(); 
+        if(document.getElementById("ownerContentArea").style.display === "block") renderAdminList(); 
+        document.getElementById("newStoreName").value = ""; 
+        document.getElementById("newWhatsappLink").value = ""; 
+        document.getElementById("newImageUrl").value = ""; 
+        alert(`UNDERCODE BERJAYA DITAMBAH DENGAN ID ${newId} KE UNDERCODE`); 
+    });
+    
+    window.addEventListener("click", (e) => { if(e.target.classList && e.target.classList.contains("modal")) e.target.style.display = "none"; });
+    
+    // INTRO AUTO
+    let currentStep = 0; const steps = document.querySelectorAll('.intro-step'), dots = document.querySelectorAll('.dot'), introOverlayDiv = document.getElementById('introOverlay'), mainCont = document.getElementById('mainContent');
+    function showIntroStep(step) { steps.forEach((s,i)=> s.classList.toggle('active', i===step)); dots.forEach((d,i)=> d.classList.toggle('active', i===step)); }
+    let autoInt = setInterval(() => { if(currentStep < steps.length-1) { currentStep++; showIntroStep(currentStep); } else { clearInterval(autoInt); introOverlayDiv.classList.add('hide'); mainCont.classList.add('show'); setTimeout(() => { introOverlayDiv.style.display = 'none'; }, 700); } }, 1350);
+    loadData();
+</script>
+</body>
+</html>
